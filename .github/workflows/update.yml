@@ -104,7 +104,7 @@ jobs:
         if: steps.pages.outputs.type == 'workflow'
         run: mkdir -p _site && cp index.html _site/ && touch _site/.nojekyll
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.type == 'workflow'
         with:
           path: _site
@@ -112,4 +112,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         if: steps.pages.outputs.type == 'workflow'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
